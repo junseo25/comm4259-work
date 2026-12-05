@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Personas: Online Course Retailer</title>
+<style>
+  /* Page layout and fonts */
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+    line-height: 1.55;
+  }
+  header {
+    background: #232d4b;
+    color: #fff;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 10px; font-size: 2rem; }
+  header p { margin: 0 auto; max-width: 760px; font-size: 1.05rem; opacity: 0.95; }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+  /* One card per persona: image on the left, text on the right */
+  .persona {
+    display: flex;
+    gap: 24px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .persona img {
+    width: 260px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .persona h2 { margin: 0 0 4px; color: #232d4b; }
+  .meta { margin: 0 0 12px; color: #e57200; font-weight: 600; }
+  .persona h3 { margin: 12px 0 4px; font-size: 1rem; color: #444; }
+  .persona p { margin: 0; }
+
+  /* Tab buttons: one per persona, the active one is highlighted */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab {
+    border: none;
+    background: #dde3ea;
+    color: #232d4b;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab:hover { background: #c9d2dc; }
+  .tab.active { background: #e57200; color: #fff; }
+
+  /* Only the persona of the active tab is shown */
+  .persona[hidden] { display: none; }
+
+  /* Key statistic chips under each description */
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat {
+    background: #fff4ea;
+    border: 1px solid #f3c79d;
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-width: 110px;
+  }
+  .stat-value { display: block; font-size: 1.25rem; font-weight: 700; color: #e57200; }
+  .stat-label { display: block; font-size: 0.85rem; color: #444; }
+
+  /* Collapsible full statistics breakdown */
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: #232d4b; }
+  .note { font-size: 0.85rem; color: #666; margin: 8px 0 !important; }
+  .stat-tables {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .stat-tables table { border-collapse: collapse; font-size: 0.85rem; width: 100%; }
+  .stat-tables caption { text-align: left; font-weight: 700; padding-bottom: 4px; color: #232d4b; }
+  .stat-tables td { padding: 3px 6px; border-bottom: 1px solid #eee; }
+  .stat-tables td:last-child { text-align: right; white-space: nowrap; }
+
+  /* Stack image above text on narrow screens */
+  @media (max-width: 700px) {
+    .persona { flex-direction: column; }
+    .persona img { width: 100%; height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Title and the summary sentence about the data and method -->
+<header>
+  <h1>Customer Personas: Online Course Retailer</h1>
+  <p>These five customer segments come from k-means clustering (k = 5) of 5,100 customers of an online course retailer, using their demographics, course subject purchases, and channel preferences.</p>
+</header>
+
+<main>
+
+  <!-- Tab bar: clicking a tab shows that persona -->
+  <nav class="tabs" role="tablist">
+    <button class="tab active" role="tab" data-target="cluster-0">Senior shoppers</button>
+    <button class="tab" role="tab" data-target="cluster-1">Digital-aware women</button>
+    <button class="tab" role="tab" data-target="cluster-2">Knowledge-seeking men</button>
+    <button class="tab" role="tab" data-target="cluster-3">Unknown individuals</button>
+    <button class="tab" role="tab" data-target="cluster-4">Family learners</button>
+  </nav>
+
+  <!-- Cluster 0 -->
+  <section class="persona" id="cluster-0" role="tabpanel">
+    <img src="cluster_0.jpg" alt="Senior couple carrying shopping bags">
+    <div>
+      <h2>Senior shoppers</h2>
+      <p class="meta">Cluster 0 &middot; 1,024 customers</p>
+      <h3>Description</h3>
+      <p>This group represents a significantly older target customer segment with an average birth year of 1946. This group seemingly has the highest proportion of physical purchases at 96.2% with an email flag of 0 at 100% and a 99.3% mail flag preference.</p>
+      <h3>Key statistics</h3>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">1946</span><span class="stat-label">Average birth year</span></div>
+        <div class="stat"><span class="stat-value">96.2%</span><span class="stat-label">Physical purchases</span></div>
+        <div class="stat"><span class="stat-value">100%</span><span class="stat-label">Email flag of 0</span></div>
+        <div class="stat"><span class="stat-value">99.3%</span><span class="stat-label">Mail flag preference</span></div>
+      </div>
+      <details>
+        <summary>See full statistics for this segment</summary>
+        <p class="note">Percentages are the share of customers in this segment. Course numbers are the average number of courses per customer. Values come from the k-means centroid table.</p>
+        <div class="stat-tables">
+        <table>
+          <caption>Demographics</caption>
+          <tr><td>Customers in segment</td><td>1,024</td></tr>
+          <tr><td>Average birth year</td><td>1945.9</td></tr>
+          <tr><td>Female</td><td>47.3%</td></tr>
+          <tr><td>Male</td><td>52.0%</td></tr>
+          <tr><td>Gender unknown</td><td>0.8%</td></tr>
+          <tr><td>Children present</td><td>17.1%</td></tr>
+          <tr><td>No children present</td><td>82.9%</td></tr>
+        </table>
+        <table>
+          <caption>Income</caption>
+          <tr><td>$0 - $14,999</td><td>9.2%</td></tr>
+          <tr><td>$15,000 - $19,999</td><td>3.8%</td></tr>
+          <tr><td>$20,000 - $29,999</td><td>8.1%</td></tr>
+          <tr><td>$30,000 - $39,999</td><td>8.7%</td></tr>
+          <tr><td>$40,000 - $49,999</td><td>8.9%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>18.7%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>13.4%</td></tr>
+          <tr><td>$100,000 - $124,999</td><td>8.8%</td></tr>
+          <tr><td>$125,000 - $149,999</td><td>8.2%</td></tr>
+          <tr><td>$150,000 - $174,999</td><td>6.2%</td></tr>
+          <tr><td>$175,000 - $199,999</td><td>2.7%</td></tr>
+          <tr><td>$200,000 - $249,000</td><td>2.9%</td></tr>
+          <tr><td>$250,000+</td><td>0.5%</td></tr>
+        </table>
+        <table>
+          <caption>Education</caption>
+          <tr><td>Some high school or less</td><td>1.7%</td></tr>
+          <tr><td>High school</td><td>28.2%</td></tr>
+          <tr><td>Some college</td><td>31.3%</td></tr>
+          <tr><td>College</td><td>35.6%</td></tr>
+          <tr><td>Graduate school</td><td>3.1%</td></tr>
+        </table>
+        <table>
+          <caption>Net worth</caption>
+          <tr><td>Less than $25,000</td><td>3.8%</td></tr>
+          <tr><td>$25,000 - $49,999</td><td>3.3%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>3.9%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>2.6%</td></tr>
+          <tr><td>$100,000 - $149,999</td><td>7.4%</td></tr>
+          <tr><td>$150,000 - $249,999</td><td>12.6%</td></tr>
+          <tr><td>$250,000 - $499,999</td><td>25.3%</td></tr>
+          <tr><td>$500,000 - $749,999</td><td>16.1%</td></tr>
+          <tr><td>$750,000 - $999,999</td><td>11.6%</td></tr>
+          <tr><td>$100,000,000+</td><td>13.3%</td></tr>
+        </table>
+        <table>
+          <caption>Average courses per customer, by subject</caption>
+          <tr><td>Ancient History</td><td>0.09</td></tr>
+          <tr><td>Business & Economics</td><td>0.10</td></tr>
+          <tr><td>Better Living</td><td>0.54</td></tr>
+          <tr><td>High School</td><td>0.05</td></tr>
+          <tr><td>Literature</td><td>0.13</td></tr>
+          <tr><td>Modern History</td><td>0.06</td></tr>
+          <tr><td>Music</td><td>0.08</td></tr>
+          <tr><td>Math</td><td>0.27</td></tr>
+          <tr><td>Philosophy</td><td>0.03</td></tr>
+          <tr><td>Professional</td><td>0.11</td></tr>
+          <tr><td>Religion</td><td>0.31</td></tr>
+          <tr><td>Science</td><td>0.36</td></tr>
+          <tr><td>Visual Arts</td><td>0.07</td></tr>
+        </table>
+        <table>
+          <caption>Product format</caption>
+          <tr><td>Video only</td><td>79.3%</td></tr>
+          <tr><td>Audio only</td><td>12.4%</td></tr>
+          <tr><td>Audio and video</td><td>7.9%</td></tr>
+          <tr><td>Audio/video missing</td><td>0.4%</td></tr>
+          <tr><td>Physical only</td><td>96.2%</td></tr>
+          <tr><td>Digital only</td><td>2.8%</td></tr>
+          <tr><td>Physical and digital</td><td>0.6%</td></tr>
+          <tr><td>Physical/digital missing</td><td>0.4%</td></tr>
+        </table>
+        <table>
+          <caption>Contact channels</caption>
+          <tr><td>Can send email</td><td>0.0%</td></tr>
+          <tr><td>Cannot send email</td><td>100.0%</td></tr>
+          <tr><td>Can mail</td><td>99.3%</td></tr>
+          <tr><td>Do not mail</td><td>0.7%</td></tr>
+        </table>
+        </div>
+      </details>
+      <h3>Marketing strategy</h3>
+      <p>These customers should be targeted with physical mail such as printed catalogs, newsletters, and magazines.</p>
+    </div>
+  </section>
+
+  <!-- Cluster 1 -->
+  <section class="persona" id="cluster-1" role="tabpanel" hidden>
+    <img src="cluster_1.jpg" alt="Older woman working on a laptop at home">
+    <div>
+      <h2>Digital-aware women</h2>
+      <p class="meta">Cluster 1 &middot; 855 customers</p>
+      <h3>Description</h3>
+      <p>This segment consists entirely of women (99.5%) with no children as is indicated by the PresenceOfChildren_2 flag being at 100%. This group still seems to prefer purchasing goods through physical means as can be seen with the 90.7% physical only flag and has strong interest in religion, science, better living, literature, and math. However, they seem more digitally in touch with an email flag of 100%.</p>
+      <h3>Key statistics</h3>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">99.5%</span><span class="stat-label">Women</span></div>
+        <div class="stat"><span class="stat-value">100%</span><span class="stat-label">PresenceOfChildren_2 flag</span></div>
+        <div class="stat"><span class="stat-value">90.7%</span><span class="stat-label">Physical only flag</span></div>
+        <div class="stat"><span class="stat-value">100%</span><span class="stat-label">Email flag</span></div>
+      </div>
+      <details>
+        <summary>See full statistics for this segment</summary>
+        <p class="note">Percentages are the share of customers in this segment. Course numbers are the average number of courses per customer. Values come from the k-means centroid table.</p>
+        <div class="stat-tables">
+        <table>
+          <caption>Demographics</caption>
+          <tr><td>Customers in segment</td><td>855</td></tr>
+          <tr><td>Average birth year</td><td>1949.4</td></tr>
+          <tr><td>Female</td><td>99.5%</td></tr>
+          <tr><td>Male</td><td>0.0%</td></tr>
+          <tr><td>Gender unknown</td><td>0.5%</td></tr>
+          <tr><td>Children present</td><td>0.0%</td></tr>
+          <tr><td>No children present</td><td>100.0%</td></tr>
+        </table>
+        <table>
+          <caption>Income</caption>
+          <tr><td>$0 - $14,999</td><td>5.0%</td></tr>
+          <tr><td>$15,000 - $19,999</td><td>2.3%</td></tr>
+          <tr><td>$20,000 - $29,999</td><td>3.7%</td></tr>
+          <tr><td>$30,000 - $39,999</td><td>6.5%</td></tr>
+          <tr><td>$40,000 - $49,999</td><td>8.1%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>20.7%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>15.0%</td></tr>
+          <tr><td>$100,000 - $124,999</td><td>11.2%</td></tr>
+          <tr><td>$125,000 - $149,999</td><td>10.1%</td></tr>
+          <tr><td>$150,000 - $174,999</td><td>9.2%</td></tr>
+          <tr><td>$175,000 - $199,999</td><td>3.9%</td></tr>
+          <tr><td>$200,000 - $249,000</td><td>3.6%</td></tr>
+          <tr><td>$250,000+</td><td>0.6%</td></tr>
+        </table>
+        <table>
+          <caption>Education</caption>
+          <tr><td>Some high school or less</td><td>1.2%</td></tr>
+          <tr><td>High school</td><td>22.7%</td></tr>
+          <tr><td>Some college</td><td>29.8%</td></tr>
+          <tr><td>College</td><td>41.8%</td></tr>
+          <tr><td>Graduate school</td><td>4.6%</td></tr>
+        </table>
+        <table>
+          <caption>Net worth</caption>
+          <tr><td>Less than $25,000</td><td>3.5%</td></tr>
+          <tr><td>$25,000 - $49,999</td><td>3.4%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>4.4%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>2.3%</td></tr>
+          <tr><td>$100,000 - $149,999</td><td>6.1%</td></tr>
+          <tr><td>$150,000 - $249,999</td><td>10.4%</td></tr>
+          <tr><td>$250,000 - $499,999</td><td>19.2%</td></tr>
+          <tr><td>$500,000 - $749,999</td><td>17.2%</td></tr>
+          <tr><td>$750,000 - $999,999</td><td>17.1%</td></tr>
+          <tr><td>$100,000,000+</td><td>16.4%</td></tr>
+        </table>
+        <table>
+          <caption>Average courses per customer, by subject</caption>
+          <tr><td>Ancient History</td><td>0.11</td></tr>
+          <tr><td>Business & Economics</td><td>0.11</td></tr>
+          <tr><td>Better Living</td><td>0.57</td></tr>
+          <tr><td>High School</td><td>0.06</td></tr>
+          <tr><td>Literature</td><td>0.22</td></tr>
+          <tr><td>Modern History</td><td>0.06</td></tr>
+          <tr><td>Music</td><td>0.10</td></tr>
+          <tr><td>Math</td><td>0.20</td></tr>
+          <tr><td>Philosophy</td><td>0.04</td></tr>
+          <tr><td>Professional</td><td>0.11</td></tr>
+          <tr><td>Religion</td><td>0.33</td></tr>
+          <tr><td>Science</td><td>0.35</td></tr>
+          <tr><td>Visual Arts</td><td>0.09</td></tr>
+        </table>
+        <table>
+          <caption>Product format</caption>
+          <tr><td>Video only</td><td>78.2%</td></tr>
+          <tr><td>Audio only</td><td>12.7%</td></tr>
+          <tr><td>Audio and video</td><td>8.8%</td></tr>
+          <tr><td>Audio/video missing</td><td>0.2%</td></tr>
+          <tr><td>Physical only</td><td>90.8%</td></tr>
+          <tr><td>Digital only</td><td>7.5%</td></tr>
+          <tr><td>Physical and digital</td><td>1.5%</td></tr>
+          <tr><td>Physical/digital missing</td><td>0.2%</td></tr>
+        </table>
+        <table>
+          <caption>Contact channels</caption>
+          <tr><td>Can send email</td><td>100.0%</td></tr>
+          <tr><td>Cannot send email</td><td>0.0%</td></tr>
+          <tr><td>Can mail</td><td>99.8%</td></tr>
+          <tr><td>Do not mail</td><td>0.2%</td></tr>
+        </table>
+        </div>
+      </details>
+      <h3>Marketing strategy</h3>
+      <p>Send marketing materials through an email campaign about interested topics while encouraging bundles and discounts for in-store purchases.</p>
+    </div>
+  </section>
+
+  <!-- Cluster 2 -->
+  <section class="persona" id="cluster-2" role="tabpanel" hidden>
+    <img src="cluster_2.jpg" alt="Older man with a beard reading a book in a library">
+    <div>
+      <h2>Knowledge-seeking men</h2>
+      <p class="meta">Cluster 2 &middot; 1,288 customers</p>
+      <h3>Description</h3>
+      <p>This is the largest customer segment and consists entirely of men (99.8%) with children as is indicated by the PresenceOfChildren_2 flag being at 100%. This group has a strong interest in religion, science, better living, and math. They prefer physical purchases instead of digital and have a 100% email flag.</p>
+      <h3>Key statistics</h3>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">1,288</span><span class="stat-label">Customers (largest segment)</span></div>
+        <div class="stat"><span class="stat-value">99.8%</span><span class="stat-label">Men</span></div>
+        <div class="stat"><span class="stat-value">100%</span><span class="stat-label">PresenceOfChildren_2 flag</span></div>
+        <div class="stat"><span class="stat-value">100%</span><span class="stat-label">Email flag</span></div>
+      </div>
+      <details>
+        <summary>See full statistics for this segment</summary>
+        <p class="note">Percentages are the share of customers in this segment. Course numbers are the average number of courses per customer. Values come from the k-means centroid table.</p>
+        <div class="stat-tables">
+        <table>
+          <caption>Demographics</caption>
+          <tr><td>Customers in segment</td><td>1,288</td></tr>
+          <tr><td>Average birth year</td><td>1947.7</td></tr>
+          <tr><td>Female</td><td>0.0%</td></tr>
+          <tr><td>Male</td><td>99.8%</td></tr>
+          <tr><td>Gender unknown</td><td>0.2%</td></tr>
+          <tr><td>Children present</td><td>0.0%</td></tr>
+          <tr><td>No children present</td><td>100.0%</td></tr>
+        </table>
+        <table>
+          <caption>Income</caption>
+          <tr><td>$0 - $14,999</td><td>3.5%</td></tr>
+          <tr><td>$15,000 - $19,999</td><td>1.4%</td></tr>
+          <tr><td>$20,000 - $29,999</td><td>5.4%</td></tr>
+          <tr><td>$30,000 - $39,999</td><td>5.5%</td></tr>
+          <tr><td>$40,000 - $49,999</td><td>8.2%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>18.3%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>14.7%</td></tr>
+          <tr><td>$100,000 - $124,999</td><td>12.0%</td></tr>
+          <tr><td>$125,000 - $149,999</td><td>12.3%</td></tr>
+          <tr><td>$150,000 - $174,999</td><td>9.4%</td></tr>
+          <tr><td>$175,000 - $199,999</td><td>4.3%</td></tr>
+          <tr><td>$200,000 - $249,000</td><td>3.6%</td></tr>
+          <tr><td>$250,000+</td><td>1.3%</td></tr>
+        </table>
+        <table>
+          <caption>Education</caption>
+          <tr><td>Some high school or less</td><td>2.0%</td></tr>
+          <tr><td>High school</td><td>20.7%</td></tr>
+          <tr><td>Some college</td><td>30.9%</td></tr>
+          <tr><td>College</td><td>42.2%</td></tr>
+          <tr><td>Graduate school</td><td>4.3%</td></tr>
+        </table>
+        <table>
+          <caption>Net worth</caption>
+          <tr><td>Less than $25,000</td><td>4.1%</td></tr>
+          <tr><td>$25,000 - $49,999</td><td>2.6%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>1.9%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>2.1%</td></tr>
+          <tr><td>$100,000 - $149,999</td><td>4.5%</td></tr>
+          <tr><td>$150,000 - $249,999</td><td>8.7%</td></tr>
+          <tr><td>$250,000 - $499,999</td><td>20.4%</td></tr>
+          <tr><td>$500,000 - $749,999</td><td>18.9%</td></tr>
+          <tr><td>$750,000 - $999,999</td><td>16.1%</td></tr>
+          <tr><td>$100,000,000+</td><td>20.7%</td></tr>
+        </table>
+        <table>
+          <caption>Average courses per customer, by subject</caption>
+          <tr><td>Ancient History</td><td>0.09</td></tr>
+          <tr><td>Business & Economics</td><td>0.14</td></tr>
+          <tr><td>Better Living</td><td>0.42</td></tr>
+          <tr><td>High School</td><td>0.04</td></tr>
+          <tr><td>Literature</td><td>0.14</td></tr>
+          <tr><td>Modern History</td><td>0.08</td></tr>
+          <tr><td>Music</td><td>0.10</td></tr>
+          <tr><td>Math</td><td>0.33</td></tr>
+          <tr><td>Philosophy</td><td>0.07</td></tr>
+          <tr><td>Professional</td><td>0.12</td></tr>
+          <tr><td>Religion</td><td>0.28</td></tr>
+          <tr><td>Science</td><td>0.33</td></tr>
+          <tr><td>Visual Arts</td><td>0.09</td></tr>
+        </table>
+        <table>
+          <caption>Product format</caption>
+          <tr><td>Video only</td><td>80.7%</td></tr>
+          <tr><td>Audio only</td><td>11.7%</td></tr>
+          <tr><td>Audio and video</td><td>7.5%</td></tr>
+          <tr><td>Audio/video missing</td><td>0.1%</td></tr>
+          <tr><td>Physical only</td><td>88.8%</td></tr>
+          <tr><td>Digital only</td><td>10.6%</td></tr>
+          <tr><td>Physical and digital</td><td>0.5%</td></tr>
+          <tr><td>Physical/digital missing</td><td>0.1%</td></tr>
+        </table>
+        <table>
+          <caption>Contact channels</caption>
+          <tr><td>Can send email</td><td>100.0%</td></tr>
+          <tr><td>Cannot send email</td><td>0.0%</td></tr>
+          <tr><td>Can mail</td><td>99.8%</td></tr>
+          <tr><td>Do not mail</td><td>0.2%</td></tr>
+        </table>
+        </div>
+      </details>
+      <h3>Marketing strategy</h3>
+      <p>Promote courses in their strong interests through email advertisements in physical formats.</p>
+    </div>
+  </section>
+
+  <!-- Cluster 3 -->
+  <section class="persona" id="cluster-3" role="tabpanel" hidden>
+    <img src="cluster_3.jpg" alt="Anonymous silhouette with a question mark">
+    <div>
+      <h2>Unknown individuals</h2>
+      <p class="meta">Cluster 3 &middot; 891 customers</p>
+      <h3>Description</h3>
+      <p>This segment seems particularly confusing with 99.7% having an income between $75,000 and $99,000 while 99.2% have a net-worth below $25,000. Alongside this the entire segment has an unknown gender flag at 100%. The unusual concentration of customers in very specific flags seems to indicate that this is not a real customer segment and more just filled-in or fake information.</p>
+      <h3>Key statistics</h3>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">99.7%</span><span class="stat-label">Income $75,000 - $99,000</span></div>
+        <div class="stat"><span class="stat-value">99.2%</span><span class="stat-label">Net worth below $25,000</span></div>
+        <div class="stat"><span class="stat-value">100%</span><span class="stat-label">Unknown gender flag</span></div>
+      </div>
+      <details>
+        <summary>See full statistics for this segment</summary>
+        <p class="note">Percentages are the share of customers in this segment. Course numbers are the average number of courses per customer. Values come from the k-means centroid table.</p>
+        <div class="stat-tables">
+        <table>
+          <caption>Demographics</caption>
+          <tr><td>Customers in segment</td><td>891</td></tr>
+          <tr><td>Average birth year</td><td>1951.0</td></tr>
+          <tr><td>Female</td><td>0.0%</td></tr>
+          <tr><td>Male</td><td>0.0%</td></tr>
+          <tr><td>Gender unknown</td><td>100.0%</td></tr>
+          <tr><td>Children present</td><td>12.5%</td></tr>
+          <tr><td>No children present</td><td>87.5%</td></tr>
+        </table>
+        <table>
+          <caption>Income</caption>
+          <tr><td>$0 - $14,999</td><td>0.0%</td></tr>
+          <tr><td>$15,000 - $19,999</td><td>0.0%</td></tr>
+          <tr><td>$20,000 - $29,999</td><td>0.0%</td></tr>
+          <tr><td>$30,000 - $39,999</td><td>0.0%</td></tr>
+          <tr><td>$40,000 - $49,999</td><td>0.0%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>0.0%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>99.7%</td></tr>
+          <tr><td>$100,000 - $124,999</td><td>0.0%</td></tr>
+          <tr><td>$125,000 - $149,999</td><td>0.1%</td></tr>
+          <tr><td>$150,000 - $174,999</td><td>0.1%</td></tr>
+          <tr><td>$175,000 - $199,999</td><td>0.0%</td></tr>
+          <tr><td>$200,000 - $249,000</td><td>0.1%</td></tr>
+          <tr><td>$250,000+</td><td>0.0%</td></tr>
+        </table>
+        <table>
+          <caption>Education</caption>
+          <tr><td>Some high school or less</td><td>0.6%</td></tr>
+          <tr><td>High school</td><td>10.4%</td></tr>
+          <tr><td>Some college</td><td>13.2%</td></tr>
+          <tr><td>College</td><td>73.6%</td></tr>
+          <tr><td>Graduate school</td><td>2.1%</td></tr>
+        </table>
+        <table>
+          <caption>Net worth</caption>
+          <tr><td>Less than $25,000</td><td>99.2%</td></tr>
+          <tr><td>$25,000 - $49,999</td><td>0.0%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>0.0%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>0.1%</td></tr>
+          <tr><td>$100,000 - $149,999</td><td>0.0%</td></tr>
+          <tr><td>$150,000 - $249,999</td><td>0.0%</td></tr>
+          <tr><td>$250,000 - $499,999</td><td>0.1%</td></tr>
+          <tr><td>$500,000 - $749,999</td><td>0.3%</td></tr>
+          <tr><td>$750,000 - $999,999</td><td>0.0%</td></tr>
+          <tr><td>$100,000,000+</td><td>0.2%</td></tr>
+        </table>
+        <table>
+          <caption>Average courses per customer, by subject</caption>
+          <tr><td>Ancient History</td><td>0.12</td></tr>
+          <tr><td>Business & Economics</td><td>0.14</td></tr>
+          <tr><td>Better Living</td><td>0.52</td></tr>
+          <tr><td>High School</td><td>0.05</td></tr>
+          <tr><td>Literature</td><td>0.12</td></tr>
+          <tr><td>Modern History</td><td>0.08</td></tr>
+          <tr><td>Music</td><td>0.09</td></tr>
+          <tr><td>Math</td><td>0.26</td></tr>
+          <tr><td>Philosophy</td><td>0.07</td></tr>
+          <tr><td>Professional</td><td>0.15</td></tr>
+          <tr><td>Religion</td><td>0.21</td></tr>
+          <tr><td>Science</td><td>0.36</td></tr>
+          <tr><td>Visual Arts</td><td>0.08</td></tr>
+        </table>
+        <table>
+          <caption>Product format</caption>
+          <tr><td>Video only</td><td>78.5%</td></tr>
+          <tr><td>Audio only</td><td>14.4%</td></tr>
+          <tr><td>Audio and video</td><td>7.1%</td></tr>
+          <tr><td>Audio/video missing</td><td>0.1%</td></tr>
+          <tr><td>Physical only</td><td>82.7%</td></tr>
+          <tr><td>Digital only</td><td>16.0%</td></tr>
+          <tr><td>Physical and digital</td><td>1.1%</td></tr>
+          <tr><td>Physical/digital missing</td><td>0.1%</td></tr>
+        </table>
+        <table>
+          <caption>Contact channels</caption>
+          <tr><td>Can send email</td><td>76.7%</td></tr>
+          <tr><td>Cannot send email</td><td>23.3%</td></tr>
+          <tr><td>Can mail</td><td>99.2%</td></tr>
+          <tr><td>Do not mail</td><td>0.8%</td></tr>
+        </table>
+        </div>
+      </details>
+      <h3>Marketing strategy</h3>
+      <p>Ignore these people.</p>
+    </div>
+  </section>
+
+  <!-- Cluster 4 -->
+  <section class="persona" id="cluster-4" role="tabpanel" hidden>
+    <img src="cluster_4.jpg" alt="Family reading together">
+    <div>
+      <h2>Family learners</h2>
+      <p class="meta">Cluster 4 &middot; 1,042 customers</p>
+      <h3>Description</h3>
+      <p>This segment of 1042 people is the only segment with a strong presence of children flag at 100%. This would indicate that these customers are mainly families who are interested in various topics such as better living (45.39%), math (35.98%), science (29.36%), and literature (19.28%). They also have a disproportionately strong interest in high school at 12.76% compared to other segments which would make sense for families. They have a strong preference for email, physical products, and video although the last two are not as strong of a preference as the other customer segments.</p>
+      <h3>Key statistics</h3>
+      <div class="stats">
+        <div class="stat"><span class="stat-value">100%</span><span class="stat-label">Presence of children flag</span></div>
+        <div class="stat"><span class="stat-value">45.39%</span><span class="stat-label">Better living</span></div>
+        <div class="stat"><span class="stat-value">35.98%</span><span class="stat-label">Math</span></div>
+        <div class="stat"><span class="stat-value">29.36%</span><span class="stat-label">Science</span></div>
+        <div class="stat"><span class="stat-value">19.28%</span><span class="stat-label">Literature</span></div>
+        <div class="stat"><span class="stat-value">12.76%</span><span class="stat-label">High school</span></div>
+      </div>
+      <details>
+        <summary>See full statistics for this segment</summary>
+        <p class="note">Percentages are the share of customers in this segment. Course numbers are the average number of courses per customer. Values come from the k-means centroid table.</p>
+        <div class="stat-tables">
+        <table>
+          <caption>Demographics</caption>
+          <tr><td>Customers in segment</td><td>1,042</td></tr>
+          <tr><td>Average birth year</td><td>1961.9</td></tr>
+          <tr><td>Female</td><td>44.0%</td></tr>
+          <tr><td>Male</td><td>55.8%</td></tr>
+          <tr><td>Gender unknown</td><td>0.3%</td></tr>
+          <tr><td>Children present</td><td>100.0%</td></tr>
+          <tr><td>No children present</td><td>0.0%</td></tr>
+        </table>
+        <table>
+          <caption>Income</caption>
+          <tr><td>$0 - $14,999</td><td>0.5%</td></tr>
+          <tr><td>$15,000 - $19,999</td><td>0.7%</td></tr>
+          <tr><td>$20,000 - $29,999</td><td>2.8%</td></tr>
+          <tr><td>$30,000 - $39,999</td><td>3.1%</td></tr>
+          <tr><td>$40,000 - $49,999</td><td>5.7%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>13.4%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>11.4%</td></tr>
+          <tr><td>$100,000 - $124,999</td><td>11.0%</td></tr>
+          <tr><td>$125,000 - $149,999</td><td>13.8%</td></tr>
+          <tr><td>$150,000 - $174,999</td><td>11.7%</td></tr>
+          <tr><td>$175,000 - $199,999</td><td>10.9%</td></tr>
+          <tr><td>$200,000 - $249,000</td><td>9.4%</td></tr>
+          <tr><td>$250,000+</td><td>5.6%</td></tr>
+        </table>
+        <table>
+          <caption>Education</caption>
+          <tr><td>Some high school or less</td><td>1.8%</td></tr>
+          <tr><td>High school</td><td>19.1%</td></tr>
+          <tr><td>Some college</td><td>32.1%</td></tr>
+          <tr><td>College</td><td>41.7%</td></tr>
+          <tr><td>Graduate school</td><td>5.2%</td></tr>
+        </table>
+        <table>
+          <caption>Net worth</caption>
+          <tr><td>Less than $25,000</td><td>3.1%</td></tr>
+          <tr><td>$25,000 - $49,999</td><td>3.3%</td></tr>
+          <tr><td>$50,000 - $74,999</td><td>3.3%</td></tr>
+          <tr><td>$75,000 - $99,999</td><td>2.8%</td></tr>
+          <tr><td>$100,000 - $149,999</td><td>4.6%</td></tr>
+          <tr><td>$150,000 - $249,999</td><td>9.6%</td></tr>
+          <tr><td>$250,000 - $499,999</td><td>20.2%</td></tr>
+          <tr><td>$500,000 - $749,999</td><td>18.5%</td></tr>
+          <tr><td>$750,000 - $999,999</td><td>16.1%</td></tr>
+          <tr><td>$100,000,000+</td><td>18.5%</td></tr>
+        </table>
+        <table>
+          <caption>Average courses per customer, by subject</caption>
+          <tr><td>Ancient History</td><td>0.08</td></tr>
+          <tr><td>Business & Economics</td><td>0.17</td></tr>
+          <tr><td>Better Living</td><td>0.45</td></tr>
+          <tr><td>High School</td><td>0.13</td></tr>
+          <tr><td>Literature</td><td>0.19</td></tr>
+          <tr><td>Modern History</td><td>0.07</td></tr>
+          <tr><td>Music</td><td>0.07</td></tr>
+          <tr><td>Math</td><td>0.36</td></tr>
+          <tr><td>Philosophy</td><td>0.07</td></tr>
+          <tr><td>Professional</td><td>0.14</td></tr>
+          <tr><td>Religion</td><td>0.20</td></tr>
+          <tr><td>Science</td><td>0.29</td></tr>
+          <tr><td>Visual Arts</td><td>0.06</td></tr>
+        </table>
+        <table>
+          <caption>Product format</caption>
+          <tr><td>Video only</td><td>76.6%</td></tr>
+          <tr><td>Audio only</td><td>12.9%</td></tr>
+          <tr><td>Audio and video</td><td>10.6%</td></tr>
+          <tr><td>Audio/video missing</td><td>0.0%</td></tr>
+          <tr><td>Physical only</td><td>79.4%</td></tr>
+          <tr><td>Digital only</td><td>17.9%</td></tr>
+          <tr><td>Physical and digital</td><td>2.8%</td></tr>
+          <tr><td>Physical/digital missing</td><td>0.0%</td></tr>
+        </table>
+        <table>
+          <caption>Contact channels</caption>
+          <tr><td>Can send email</td><td>98.8%</td></tr>
+          <tr><td>Cannot send email</td><td>1.2%</td></tr>
+          <tr><td>Can mail</td><td>100.0%</td></tr>
+          <tr><td>Do not mail</td><td>0.0%</td></tr>
+        </table>
+        </div>
+      </details>
+      <h3>Marketing strategy</h3>
+      <p>Promote interested topics through email advertising and offer discounts and bundles on both digital and physical courses with a strong lean towards physical.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Tab switching: show the clicked persona, hide the others -->
+<script>
+  const tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.classList.remove("active"); });
+      document.querySelectorAll(".persona").forEach(function (p) { p.hidden = true; });
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.target).hidden = false;
+    });
+  });
+</script>
+</body>
+</html>
